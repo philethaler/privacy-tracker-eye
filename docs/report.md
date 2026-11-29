@@ -52,7 +52,7 @@ Each has its own folder and its own switch in the panel. In our version, *Show t
 
 ## Declaration of support and tools
 
-- **Coding agent:** We used **Claude Code** (Anthropic, Claude Opus 5.5). It explained the code base, helped word our rough notes as five ideas, implemented both prototypes following the miners template and tested them. the screenrecording was also done by claude.
+- **Coding agent:** We used **Claude Code** (Anthropic, Claude Opus 5.5). It explained the code base, helped word our rough notes as five ideas, implemented both prototypes following the miners template and tested them. The screen recording was also done by Claude.
 - **Our own work:** the observations in Task 1, the ideas and their selection, and the design decisions/improvements while testing.
 - **Reflection:** Claude was great in helping to execute our visions.
 

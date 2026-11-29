@@ -90,8 +90,10 @@ browser.runtime.onMessage.addListener((message: Message) => {
 
   // The eye only leans in on pages where something is actually watching; on a
   // quiet page it stays relaxed in its corner even while a form is filled in.
-  const tracked = config.eyeEnabled && value >= SCORING.bands.low;
-  const wantFlight = config.inspection;
+  const tracked = value >= SCORING.bands.low;
+  // "Show the eye" hides only the eye (and so its flight). Miners, paparazzi
+  // and vault have their own switches, so each can be shown on its own.
+  const wantFlight = config.inspection && config.eyeEnabled;
   const wantMiners = config.miners;
   const wantPaparazzi = config.paparazzi;
   const wantVault = config.vault;
@@ -109,9 +111,9 @@ browser.runtime.onMessage.addListener((message: Message) => {
     vaultOn = wantVault;
     watcher.setEnabled(false);
   }
-  if (!minersOn || !config.eyeEnabled) miners.destroy();
-  if (!paparazziOn || !config.eyeEnabled) paparazzi.destroy();
-  if (!vaultOn || !config.eyeEnabled) vault.destroy();
+  if (!minersOn) miners.destroy();
+  if (!paparazziOn) paparazzi.destroy();
+  if (!vaultOn) vault.destroy();
   else vault.restore(); // show what this visit to the site has collected so far
   paparazzi.setSound(config.paparazziSound);
 

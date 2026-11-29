@@ -48,8 +48,9 @@ Both are **on by default** and can be switched off in the panel (toolbar icon):
 **Paparazzi plane** and **Data vault**. Fill in a form on a tracked page, e.g. the sign-up
 at Nimbus Market (`npm run study` → http://localhost:8137). The eye and the
 miners keep working, and every feature has its own switch, so they can be
-compared on the same page. The master switch **Show the eye** turns all of them
-off, like it does for the miners.
+compared on the same page. **Show the eye** now hides only the eye; the miners,
+the paparazzi plane and the data vault each follow only their own switch, so any
+one of them can be shown alone.
 
 ### 1 · Paparazzi plane (`src/content/paparazzi/`)
 When you **leave** a field you filled in, a little **private jet** (two
@@ -103,7 +104,7 @@ never what was typed); it starts again after 30 minutes without a deposit.
 |---|---|
 | `src/content/paparazzi/paparazzi.ts`, `drawing.ts`, `lines.ts` | **new**: the plane choreography and Polaroid; drawing of plane and paparazzi; quotes and tips |
 | `src/content/vault/vault.ts`, `values.ts` | **new**: the safe, hose and "+$" animation; value tiers and sources |
-| `src/content/index.ts` | creates both features and switches them on/off with the config |
+| `src/content/index.ts` | creates both features and switches them on/off with the config; "Show the eye" now hides only the eye instead of all features |
 | `src/content/field-watcher.ts`, `src/content/eye/eye.ts` | the field target now also carries the field's *kind* and *label* (never its value) |
 | `src/shared/types.ts` | config switches `paparazzi`, `vault` (default on), `paparazziSound` (default off) |
 | `src/popup/popup.html`, `popup.ts` | the three new switches in the panel |

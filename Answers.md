@@ -21,13 +21,34 @@ Q3: The two most important problems
 "The eye and the miners show that I am being tracked, but they do not explain what is happening or what I can do about it."
 
 
-Task 2 
+Task 2: Five ideas
 
-One could make like whispers with what you are doing or what is happening so you do sth then 
-Google: "oh look he is searching for..." " I Know what you want and need i will do ads"
-Meta: "ah yes i need it for..."
-so you could get sound and text that gets thrown in 
+1. Whispers
+When you fill in a field, the companies tracking the page "whisper" short comments as speech bubbles (optionally with sound) about the kind of data you are giving them, e.g. Google: "An e-mail address, perfect, now I can link all your accounts."
+(The whispers only use what the extension really knows: which company tracks the page and what kind of field you are in, never the text you type.)
+Sketch: see appendix
 
-You can make every time you tipe or click something an arrow on with description on where to change or where to activate an ad blocker maybe multiple arrows per site max of 5 when achieved then they blink up or something and it gives you a note when you click it to say activate an ad blocker or sth like that.
+2. Arrows
+Every time you type or click on a tracked page, an arrow appears pointing to where you can do something about it (e.g. browser privacy settings or an ad blocker), at most five per page; once all five are there they blink, and clicking one gives a short tip on what to do.
+Sketch: see appendix
 
-You could add Permanent Logos on the side when they wan't or do track something hand you then have like a brush where you can activate add blocker so the Logo's would remove the "trash". 
+3. Speed bump
+The first time you click into a very sensitive field (birthday, phone, payment) on a heavily tracked page, a small card asks "3 companies are watching this page. Do you really need to give your birthday here?" with the buttons "Fill anyway" and "Skip this field".
+Sketch: see appendix
+
+4. Receipt
+When you leave a page (or click a button), a shop-style receipt slides out that lists what you gave away and to whom, e.g. "1x e-mail address, 1x birthday, 2x interests, paid to: Google, Amazon".
+Sketch: see appendix
+
+5. Data price tag
+Next to every field you fill in, a small price tag shows roughly what that kind of data is worth to advertisers, and a running total in the corner adds up how much "value" you handed over on this page.
+(The prices are estimates from published studies, not live market prices; we would say so in the report.)
+Sketch: see appendix
+
+Chosen ideas
+
+Idea 1: Whispers (built as a "paparazzi plane")
+This idea solves our second problem: instead of only showing that someone is watching, it shows who (the real companies tracking the page) and what they take (exactly the field I just filled in). While building it, we replaced the speech bubbles with something more visual: a small plane lands on the field, the companies climb out as paparazzi, take a photo of it and fly away. They leave a Polaroid behind; clicking it explains what the company could do with that data and what I can do about it. To avoid our first problem (annoyance), it only appears once per field, after I leave the field, and the Polaroid fades out by itself. It is honest because the companies and the kind of field are really detected; only the quote in the explanation is scripted, which we state in the report.
+
+Idea 5: Data price tag (built as a "data vault")
+We built the price tag as a little safe that is connected to the field with a hose: what I type is sucked in and green "+$" signs rise, more of them for more valuable data. This makes the consequence concrete (my data is worth money to someone) and is easy to understand even without prior knowledge, e.g. for our grandparents. Instead of exact prices (which are tiny and would make data look worthless) we use value levels based on published figures (Meta ~$57 per user in 2025, FT 2013 data prices) and say so in a small "Why $?" panel, which also shows what you can do.

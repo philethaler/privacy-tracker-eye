@@ -173,6 +173,21 @@ export interface Config {
    */
   miners: boolean;
   /**
+   * Paparazzi plane: when the participant leaves a field on a tracked page, a
+   * plane lands on it, the detected tracking companies climb out, photograph
+   * the field and fly off, leaving a Polaroid with "What can I do?" behind.
+   * See src/content/paparazzi/.
+   */
+  paparazzi: boolean;
+  /** Play a camera-shutter sound with each photo (off by default). */
+  paparazziSound: boolean;
+  /**
+   * Data vault: a little safe is hosed to the field being filled in; what is
+   * typed is sucked in and green "+$" signs rise — more for more valuable kinds
+   * of data. See src/content/vault/.
+   */
+  vault: boolean;
+  /**
    * Research override. When non-null, the eye ignores measured intensity and
    * uses this fixed value in [0, 1] — used to script experimental conditions.
    */
@@ -188,6 +203,9 @@ export const DEFAULT_CONFIG: Config = {
   skin: "neutral",
   inspection: true,
   miners: true,
+  paparazzi: true,
+  paparazziSound: false,
+  vault: true,
   intensityOverride: null,
   logging: false,
 };

@@ -9,6 +9,8 @@
 //   4. Watch the form fields the participant fills in, send the eye over to
 //      read along, and report the *kind* of each disclosure to the background.
 //   5. Send in the data miners, who carry what is typed out of the window.
+//   6. Paparazzi plane: the tracking companies fly in and photograph the field.
+//   7. Data vault: a safe hosed to the field sucks your data in as "+$".
 
 import { SCORING } from "../shared/scoring-config";
 import {
@@ -19,12 +21,18 @@ import {
 import { EyeOverlay } from "./eye/overlay";
 import { FieldWatcher } from "./field-watcher";
 import { MinerCrew } from "./miners/miners";
+import { DataVault } from "./vault/vault";
+import { PaparazziPlane } from "./paparazzi/paparazzi";
 
 const overlay = new EyeOverlay();
 const miners = new MinerCrew();
 // The eye's flight and the miners are separate study conditions on one watcher.
 let flightOn = true;
 let minersOn = false;
+const paparazzi = new PaparazziPlane();
+const vault = new DataVault();
+let paparazziOn = false;
+let vaultOn = false;
 
 // --- 1. Inject the page-world fingerprint probe -----------------------------
 // The Chrome build declares the probe in its manifest as a MAIN-world content
@@ -58,6 +66,8 @@ const watcher = new FieldWatcher({
   onInspect: (target) => {
     overlay.inspect(flightOn ? target : null);
     miners.inspect(minersOn ? target : null);
+    paparazzi.inspect(paparazziOn ? target : null);
+    vault.inspect(vaultOn ? target : null);
   },
   onDisclosure: (kind, label, chars, sensitivity) => {
     // Kind, label and length only — the typed value stays in this page.
@@ -83,22 +93,37 @@ browser.runtime.onMessage.addListener((message: Message) => {
   const tracked = config.eyeEnabled && value >= SCORING.bands.low;
   const wantFlight = config.inspection;
   const wantMiners = config.miners;
-  if (wantFlight !== flightOn || wantMiners !== minersOn) {
+  const wantPaparazzi = config.paparazzi;
+  const wantVault = config.vault;
+  if (
+    wantFlight !== flightOn ||
+    wantMiners !== minersOn ||
+    wantPaparazzi !== paparazziOn ||
+    wantVault !== vaultOn
+  ) {
     // A condition was switched mid-field: drop the current inspection so the
     // watcher re-announces the focused field under the new settings.
     flightOn = wantFlight;
     minersOn = wantMiners;
+    paparazziOn = wantPaparazzi;
+    vaultOn = wantVault;
     watcher.setEnabled(false);
   }
   if (!minersOn || !config.eyeEnabled) miners.destroy();
+  if (!paparazziOn || !config.eyeEnabled) paparazzi.destroy();
+  if (!vaultOn || !config.eyeEnabled) vault.destroy();
+  else vault.restore(); // show what this visit to the site has collected so far
+  paparazzi.setSound(config.paparazziSound);
 
   // The crew wears the shirts of whoever tracks this page. With a mock
   // intensity on an untracked page, a forced skin stands in as the employer.
   const employers = message.result.topOrganizations;
   const forced = config.skin === "google" ? "Google" : config.skin === "amazon" ? "Amazon" : null;
   miners.setOrganizations(employers.length > 0 ? employers : forced ? [forced] : []);
+  // Only companies really detected on the page get on the plane.
+  paparazzi.setOrganizations(employers);
 
-  watcher.setEnabled(tracked && (flightOn || minersOn));
+  watcher.setEnabled(tracked && (flightOn || minersOn || paparazziOn || vaultOn));
 });
 
 // Feed cursor movement to the eye (throttled to animation cadence by the eye).

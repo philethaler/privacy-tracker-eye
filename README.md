@@ -42,6 +42,77 @@ read, stored or transmitted** — only measured.
 
 ---
 
+## Our two ideas (Assignment 3)
+
+Both are **on by default** and can be switched off in the panel (toolbar icon):
+**Paparazzi plane** and **Data vault**. Fill in a form on a tracked page, e.g. the sign-up
+at Nimbus Market (`npm run study` → http://localhost:8137). The eye and the
+miners keep working, and every feature has its own switch, so they can be
+compared on the same page. The master switch **Show the eye** turns all of them
+off, like it does for the miners.
+
+### 1 · Paparazzi plane (`src/content/paparazzi/`)
+When you **leave** a field you filled in, a little **private jet** (two
+rear-mounted turbines, T-tail) in the colours of the biggest tracker on the
+page flies in and **lands on top of that field**. Out
+climbs one paparazzo (sunglasses, suit in the company's colours, letter badge)
+for each tracking company really detected on the page. They walk along the
+field, raise their cameras and take a **photo** of it (the field flashes white).
+Then they hop back on and the plane takes off and flies away.
+
+They leave a small **Polaroid** pinned to the field: a camera icon, the field's
+title ("Full name") and the firms that took it ("Google", in its colours).
+Clicking it opens a short panel with who took the photo, what such a company
+could do with that kind of data, and **What can I do?** tips (e.g. use an alias
+e-mail address, turn on Strict tracking protection).
+
+* At most once per field per page, only after leaving the field, one flight at
+  a time. The Polaroid fades after ~7 s unless you hover or open it.
+* Optional camera-shutter sound (**Shutter sound**, off by default).
+* **Honest:** the companies on the plane and the kind of field are real
+  detections. If no tracker is detected, no plane comes. The quote in the
+  panel is scripted (common ad-tech practice, not observed on the page) and
+  the panel says so. The "photo" is a generic drawing, not a capture of the page.
+
+### 2 · Data vault (`src/content/vault/`)
+While you type into a field, a little **safe** appears beside it, connected to
+the field by a **hose**. What you type is sucked out of the field as data chips
+(generic blocks, never your characters). They bulge through the wobbling hose
+into a heavy green safe (combination dial, handle wheel, hinges), whose dial
+spins with every deposit, and green **"+$"** signs rise above it. **The more valuable the
+kind of data, the more "+$" signs** (1 for name or gender, 3 for e-mail, phone
+or address, 5 for payment or ID numbers). Passwords get no safe, because
+advertisers don't trade them. A counter in the bottom-left corner adds up what
+this page has collected and opens a **Why $? · What can I do?** panel. A small
+LED counter **on top of the safe** shows the same estimated amount in cents
+(e.g. name 2¢ + e-mail 6¢ = 8¢) and ticks up with each deposit. The total
+is kept for the **whole visit to the site** (e.g. all four sign-up steps), in
+the extension's own local storage (only the number and the kinds of fields,
+never what was typed); it starts again after 30 minutes without a deposit.
+
+* **Honest:** the kind of field and the amount typed are real. The number of
+  "+$" per kind is our own ranking (`src/content/vault/values.ts`), based on
+  published figures: Meta's ~$57 average revenue per user in 2025, and the
+  Financial Times' 2013 estimate that age, gender and location sell for about
+  $0.0005 per person. The **cents** are our own rough estimate, scaled so
+  the numbers are visible (a real per-item price is often a fraction of a
+  cent). It is not a live price, and the panel says so.
+
+### Files added or changed
+| File | Change |
+|---|---|
+| `src/content/paparazzi/paparazzi.ts`, `drawing.ts`, `lines.ts` | **new**: the plane choreography and Polaroid; drawing of plane and paparazzi; quotes and tips |
+| `src/content/vault/vault.ts`, `values.ts` | **new**: the safe, hose and "+$" animation; value tiers and sources |
+| `src/content/index.ts` | creates both features and switches them on/off with the config |
+| `src/content/field-watcher.ts`, `src/content/eye/eye.ts` | the field target now also carries the field's *kind* and *label* (never its value) |
+| `src/shared/types.ts` | config switches `paparazzi`, `vault` (default on), `paparazziSound` (default off) |
+| `src/popup/popup.html`, `popup.ts` | the three new switches in the panel |
+
+Privacy: like the miners, both features see only the field's kind, label,
+position and character count. Nothing typed is read, stored or sent.
+
+---
+
 ## Table of contents
 
 1. [Deliverable 1 — Which extension to fork (recommendation)](#1--recommendation-which-open-source-base-to-use)

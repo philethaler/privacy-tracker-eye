@@ -93,6 +93,10 @@ function renderConfig(config: Config): void {
   ($("skin") as HTMLSelectElement).value = config.skin;
   ($("inspection") as HTMLInputElement).checked = config.inspection;
   ($("miners") as HTMLInputElement).checked = config.miners;
+  ($("paparazzi") as HTMLInputElement).checked = config.paparazzi;
+  ($("paparazziSound") as HTMLInputElement).checked = config.paparazziSound;
+  ($("paparazziSound") as HTMLInputElement).disabled = !config.paparazzi;
+  ($("vault") as HTMLInputElement).checked = config.vault;
   ($("logging") as HTMLInputElement).checked = config.logging;
 
   const overrideOn = $("overrideOn") as HTMLInputElement;
@@ -140,6 +144,15 @@ function wire(): void {
   );
   $("miners").addEventListener("change", (e) =>
     void patchConfig({ miners: (e.target as HTMLInputElement).checked }),
+  );
+  $("paparazzi").addEventListener("change", (e) =>
+    void patchConfig({ paparazzi: (e.target as HTMLInputElement).checked }),
+  );
+  $("paparazziSound").addEventListener("change", (e) =>
+    void patchConfig({ paparazziSound: (e.target as HTMLInputElement).checked }),
+  );
+  $("vault").addEventListener("change", (e) =>
+    void patchConfig({ vault: (e.target as HTMLInputElement).checked }),
   );
   $("logging").addEventListener("change", (e) =>
     void patchConfig({ logging: (e.target as HTMLInputElement).checked }),

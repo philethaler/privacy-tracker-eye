@@ -18,7 +18,7 @@ import {
   type BehaviorParams,
 } from "./behavior";
 import { SKINS, type Rgb, type SkinPalette } from "./skins";
-import type { Config } from "../../shared/types";
+import type { Config, DisclosureKind } from "../../shared/types";
 
 interface Vec {
   x: number;
@@ -49,6 +49,9 @@ export interface InspectionGeometry {
 export interface InspectionTarget {
   /** How revealing the field is, in [0,1]. */
   sensitivity: number;
+  /** What the field asks for and its visible label (never its value). */
+  kind?: DisclosureKind;
+  label?: string;
   /** Re-read each frame; null when the field is gone or scrolled away. */
   read: () => InspectionGeometry | null;
 }

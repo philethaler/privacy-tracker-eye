@@ -134,6 +134,8 @@ export class FieldWatcher {
     };
     this.hooks.onInspect({
       sensitivity: info.sensitivity,
+      kind: info.kind,
+      label: info.label,
       read: () => this.geometry(),
     });
   }

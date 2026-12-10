@@ -12,7 +12,7 @@
     "check": "npm run typecheck && npm run build",
     "package": "node scripts/build.mjs && node scripts/package.mjs",
     "import:trackers": "node scripts/import-trackers.mjs",
-    "study": "node scripts/serve.mjs"
+    "study": "node scripts/build.mjs && node scripts/serve.mjs"
   },
   "devDependencies": {
     "@types/firefox-webext-browser": "^120.0.4",

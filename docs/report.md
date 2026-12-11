@@ -62,6 +62,6 @@ Each has its own folder and its own switch in the panel. In our version, *Show t
 
 | | |
 |---|---|
-| ![1 Whispers](sketches/1-whispers.jpg) **1 · Whispers** | ![2 Arrows](sketches/2-arrows.jpg) **2 · Arrows** |
-| ![3 Speed bump](sketches/3-speed-bump.jpg) **3 · Speed bump** | ![4 Receipt](sketches/4-receipt.jpg) **4 · Receipt** |
-| ![5 Data price tag](sketches/5-data-price-tag.jpg) **5 · Data price tag** | |
+| ![1 Whispers](Sketches/Whispers.png) **1 · Whispers** | ![2 Arrows](Sketches/Arrows.png) **2 · Arrows** |
+| ![3 Speed bump](Sketches/Speed_bumb.png) **3 · Speed bump** | ![4 Receipt](Sketches/Receipt.png) **4 · Receipt** |
+| ![5 Data price tag](Sketches/Price_Tag.png) **5 · Data price tag** | |
